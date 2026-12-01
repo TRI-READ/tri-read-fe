@@ -21,7 +21,7 @@
   "homepage": "https://github.com/TRI-READ/tri-read-fe#readme",
   "dependencies": {
     "lucide-react": "^1.23.0",
-    "next": "^16.2.10",
+    "next": "^16.4.6",
     "react": "^19.2.7",
     "react-dom": "^19.2.7"
   },
@@ -31,7 +31,7 @@
   },
   "overrides": {
     "nanoid": "3.3.18",
-    "postcss": "8.5.23",
-    "sharp": "0.35.3"
+    "postcss": "8.5.34",
+    "sharp": "0.35.6"
   }
 }
