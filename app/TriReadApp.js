@@ -759,6 +759,7 @@ export default function TriReadApp() {
     async function bootstrap() {
       try {
         const currentUser = await apiFetch("/api/auth/me");
+        if (continueToO11()) return;
         setUser(currentUser);
         if (pathname === "/") {
           router.replace(VIEW_PATHS.quiz);
@@ -775,7 +776,17 @@ export default function TriReadApp() {
     bootstrap();
   }, []);
 
+  function continueToO11() {
+    if (pathname?.replace(/\/$/, "") !== VIEW_PATHS.quiz
+        || new URLSearchParams(window.location.search).get("next") !== "o11") {
+      return false;
+    }
+    window.location.replace("/o11/");
+    return true;
+  }
+
   async function handleAuthenticated(authenticatedUser) {
+    if (continueToO11()) return;
     setUser(authenticatedUser);
     setBootError("");
     if (pathname === "/") {

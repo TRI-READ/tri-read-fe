@@ -349,6 +349,24 @@ test("로그인 전에는 인증 화면을 표시한다", async ({ page }) => {
   await expect(page.getByLabel("PIN")).toBeVisible();
 });
 
+test("O11에서 온 사용자는 로그인 후 O11로 돌아간다", async ({ page }) => {
+  await mockApi(page);
+  await page.route("**/o11/", (route) => route.fulfill({ body: "O11 quiz" }));
+  await page.goto("/quiz/?next=o11");
+  await page.getByLabel("아이디").fill("reader01");
+  await page.getByLabel("PIN").fill("1234");
+  await page.locator("form").getByRole("button", { name: "로그인" }).click();
+  await expect(page).toHaveURL(/\/o11\/$/);
+  await expect(page.getByText("O11 quiz")).toBeVisible();
+});
+
+test("O11 로그인 링크를 열었을 때 이미 로그인되어 있으면 O11로 이동한다", async ({ page }) => {
+  await mockApi(page, { authenticated: true });
+  await page.route("**/o11/", (route) => route.fulfill({ body: "O11 quiz" }));
+  await page.goto("/quiz/?next=o11");
+  await expect(page).toHaveURL(/\/o11\/$/);
+});
+
 test("로그인 후 메뉴 URL과 브라우저 뒤로가기가 동작한다", async ({ page }) => {
   await mockApi(page, { quizAvailable: false });
   await login(page);
